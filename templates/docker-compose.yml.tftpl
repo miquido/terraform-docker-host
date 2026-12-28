@@ -73,8 +73,8 @@ services:
     healthcheck:
       test: ["CMD", "sh", "-c", "test -f /root/.docker/config.json"]
       # Only gates the start of docker-compose-runner (the file appears after the first login; the token is refreshed every
-      # 6 h by the loop above). Each check is a `docker exec` (~150 ms of CPU), so after the start it is hourly, not every 5 s.
-      interval: 1h
+      # 6 h by the loop above). Each check is a `docker exec` (~150 ms of CPU), so after the start it is by default hourly (ecr_login_healthcheck_interval), not every 5 s.
+      interval: ${ecr_login_healthcheck_interval}
       timeout: 3s
       retries: 3
       start_period: 60s
@@ -141,7 +141,7 @@ services:
     command: daemon
     # The healthcheck of the image (every 10 s) is a `docker exec`; once a minute is enough. The command is the image's own.
     healthcheck:
-      interval: 1m
+      interval: ${service_healthcheck_interval}
     restart: unless-stopped
 
 %{ if enable_autoheal ~}
@@ -158,7 +158,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
     # The healthcheck of the image (every 5 s) is a `docker exec`; once a minute is enough. The command is the image's own.
     healthcheck:
-      interval: 1m
+      interval: ${service_healthcheck_interval}
     restart: unless-stopped
 
 %{ endif ~}
