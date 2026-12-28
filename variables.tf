@@ -294,3 +294,15 @@ variable "docker_log_opts" {
     "max-file" = "3"
   }
 }
+
+variable "ecr_login_healthcheck_interval" {
+  type        = string
+  default     = "1h"
+  description = "Interval of the healthcheck of ecr-login after the start (it only gates docker-compose-runner; the token is refreshed every 6 h by the loop in its command). While it starts, it is checked every 2 s for 60 s. Every check is a docker exec (~150 ms of CPU)."
+}
+
+variable "service_healthcheck_interval" {
+  type        = string
+  default     = "1m"
+  description = "Interval of the image healthchecks of ofelia and autoheal (the test commands are the images' own). Every check is a docker exec (~150 ms of CPU)."
+}
