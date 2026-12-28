@@ -1,3 +1,15 @@
+# [2.6.0](https://gitlab.miquido.com/miquido/terraform/docker-host/compare/v2.5.0...v2.6.0) (2026-12-28)
+
+
+### Features
+
+* the intervals of the host healthchecks are variables ([cb5da21](https://gitlab.miquido.com/miquido/terraform/docker-host/commit/cb5da2180990656bafe974ca5349ba3cf66bffff))
+
+
+### Performance Improvements
+
+* much less frequent healthchecks of the host services ([99eb570](https://gitlab.miquido.com/miquido/terraform/docker-host/commit/99eb5707186cd731340d7057e7f619c0862605ea))
+
 # [2.5.0](https://gitlab.miquido.com/miquido/terraform/docker-host/compare/v2.4.1...v2.5.0) (2026-11-26)
 
 
