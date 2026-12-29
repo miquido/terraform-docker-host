@@ -46,6 +46,12 @@ services:
       - "--accesslog=true"
       - "--accesslog.format=json"
 %{ endif ~}
+%{ if length(traefik_trusted_ips) > 0 ~}
+      - "--entrypoints.websecure.forwardedHeaders.trustedIPs=${join(",", traefik_trusted_ips)}"
+%{ endif ~}
+%{ if traefik_rate_limit != null ~}
+      - "--entrypoints.websecure.http.middlewares=ratelimit@docker"
+%{ endif ~}
 %{ for arg in traefik_extra_args ~}
       - ${jsonencode(arg)}
 %{ endfor ~}
@@ -54,6 +60,14 @@ services:
       - "--metrics.prometheus=true"
       - "--metrics.prometheus.entrypoint=metrics"
       - "--metrics.prometheus.addRoutersLabels=true"
+%{ endif ~}
+%{ if traefik_rate_limit != null ~}
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.middlewares.ratelimit.ratelimit.average=${traefik_rate_limit.average}"
+      - "traefik.http.middlewares.ratelimit.ratelimit.burst=${traefik_rate_limit.burst}"
+      - "traefik.http.middlewares.ratelimit.ratelimit.period=${traefik_rate_limit.period}"
+      - "traefik.http.middlewares.ratelimit.ratelimit.sourcecriterion.ipstrategy.depth=${traefik_rate_limit.ip_depth}"
 %{ endif ~}
     restart: unless-stopped
     networks:

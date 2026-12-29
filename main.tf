@@ -55,6 +55,8 @@ locals {
     traefik_extra_volumes          = var.traefik_extra_volumes
     traefik_extra_environment      = var.traefik_extra_environment
     traefik_extra_args             = var.traefik_extra_args
+    traefik_trusted_ips            = var.traefik_trusted_ips
+    traefik_rate_limit             = var.traefik_rate_limit
     static_extra_labels            = var.static_extra_labels
     extra_compose_services         = var.extra_compose_services
     use_ecr_credential_helper      = var.use_ecr_credential_helper

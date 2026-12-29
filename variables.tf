@@ -243,6 +243,23 @@ variable "traefik_extra_args" {
   default     = []
 }
 
+variable "traefik_trusted_ips" {
+  description = "Addresses (CIDR) of the proxies in front of Traefik (a CDN) whose X-Forwarded-* headers it trusts (entrypoint websecure, forwardedHeaders.trustedIPs). Without them Traefik replaces X-Forwarded-For with the address of the connection, so every visitor looks like the proxy. Empty = Traefik trusts nobody (the default)."
+  type        = list(string)
+  default     = []
+}
+
+variable "traefik_rate_limit" {
+  description = "Rate limit per client address on the entrypoint websecure (one Traefik middleware for every router): average requests per period, burst, and ip_depth, the position counted from the RIGHT of X-Forwarded-For that is the client (1 = the address the last trusted proxy appended; use it behind a CDN together with traefik_trusted_ips). Null = no limit (the default)."
+  type = object({
+    average  = number
+    burst    = number
+    period   = optional(string, "1s")
+    ip_depth = optional(number, 1)
+  })
+  default = null
+}
+
 variable "static_extra_labels" {
   description = "Extra Docker labels for the nginx-static service (e.g. additional Traefik routers)."
   type        = list(string)
