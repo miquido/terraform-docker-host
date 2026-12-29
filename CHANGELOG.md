@@ -1,3 +1,10 @@
+# [2.7.0](https://gitlab.miquido.com/miquido/terraform/docker-host/compare/v2.6.0...v2.7.0) (2026-12-29)
+
+
+### Features
+
+* traefik_trusted_ips and traefik_rate_limit ([f99ee76](https://gitlab.miquido.com/miquido/terraform/docker-host/commit/f99ee7675d453e4a9235146e1c45aa7847cec053))
+
 # [2.6.0](https://gitlab.miquido.com/miquido/terraform/docker-host/compare/v2.5.0...v2.6.0) (2026-12-28)
 
 
